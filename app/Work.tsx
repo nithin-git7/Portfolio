@@ -19,6 +19,7 @@ const projects = [
     icon: ScanLine,
     tone: 'saffron',
     name: 'MediAI',
+    repository: 'https://github.com/nithin-git7/Transforming-disease-analysis-using-ML',
     summary: 'A college project combining tabular-data models and medical-image classification across four diseases.',
     tools: ['TensorFlow', 'Keras', 'scikit-learn', 'Streamlit', 'MongoDB', 'SQL'],
     question: 'How can several screening-model workflows share an interface while keeping their inputs and outputs distinct?',
@@ -68,6 +69,12 @@ export function Work() {
                 {project.tools.map(tool => <li key={tool}>{tool}</li>)}
               </ul>
               {index === 1 && <p className="work-project-note">An academic prototype, not a clinical diagnostic tool.</p>}
+              {project.repository && (
+                <a className="work-project-source" href={project.repository} target="_blank" rel="noopener noreferrer"
+                  aria-label={`View ${project.name} on GitHub`}>
+                  View on GitHub <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              )}
               <ProjectDetails project={project} />
             </div>
           </article>

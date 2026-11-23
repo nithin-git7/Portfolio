@@ -49,6 +49,7 @@
 .work-project-tools li { padding: 3px 10px; border-radius: 99px; background: var(--sage-surface); color: var(--ink); font-size: 12px; line-height: 1.6; }
 .work-project[data-tone=saffron] .work-project-tools li { background: var(--blush-surface); }
 .work-project-note { font-size: 12px; line-height: 1.6; color: var(--muted); margin: 0 0 14px; }
+.work-project-source { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-bottom: 8px; color: var(--accent); font-size: 14px; font-weight: 640; }
 .work-project-reading { border-top: 1px solid var(--line); }
 .work-project-reading summary, .engineering-notes summary {
   display: flex;
