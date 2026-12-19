@@ -1,39 +1,15 @@
-import { useEffect, useState, type PointerEvent } from 'react';
+import { useEffect, useState } from 'react';
+import { ArrowDown, ArrowUp, ArrowUpRight, Check, Copy, Download, MapPin, Moon, Sun } from 'lucide-react';
 import { Work } from './Work';
 import { Research } from './Research';
 import { Personal } from './Personal';
-import { ArrowDown, ArrowUpRight, Download, MapPin, Moon, Sun, Copy, Check } from 'lucide-react';
+import { Portrait } from './Portrait';
 
-const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
+const asset = (path: string) => import.meta.env.BASE_URL + path;
+const resume = asset('Nithin_Polavarapu_JobResume.pdf');
 const email = 'nithinpolavarapu@gmail.com';
-
-// Based on sidiora-labs’ Tilt Card on 21st.dev. The portrait uses CSS transforms.
-function Portrait() {
-  function tilt(event: PointerEvent<HTMLDivElement>) {
-    if (event.pointerType !== 'mouse' || !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
-
-    const frame = event.currentTarget;
-    const { left, top, width, height } = frame.getBoundingClientRect();
-    const pointerX = (event.clientX - left) / width;
-    const pointerY = (event.clientY - top) / height;
-    frame.style.setProperty('--tilt-x', `${(0.5 - pointerY) * 12}deg`);
-    frame.style.setProperty('--tilt-y', `${(pointerX - 0.5) * 12}deg`);
-  }
-
-  function reset(event: PointerEvent<HTMLDivElement>) {
-    event.currentTarget.style.removeProperty('--tilt-x');
-    event.currentTarget.style.removeProperty('--tilt-y');
-  }
-
-  return (
-    <div className="portrait" onPointerMove={tilt} onPointerLeave={reset} onPointerCancel={reset}>
-      <figure className="portrait-card">
-        <img src={asset('profile.webp')} alt="Nithin Polavarapu" width="950" height="1024" fetchPriority="high" draggable={false} />
-        <figcaption><MapPin size={15} aria-hidden="true" /> Vijayawada, India</figcaption>
-      </figure>
-    </div>
-  );
-}
+const github = 'https://github.com/nithin-git7';
+const linkedin = 'https://in.linkedin.com/in/nithin-polavarapu-2291832a2';
 
 function Appearance() {
   const [night, setNight] = useState(false);
@@ -56,9 +32,104 @@ function Appearance() {
 
   return (
     <button className="appearance" onClick={toggle} type="button"
-      aria-label={night ? 'Switch to daylight' : 'Switch to lamplight'} aria-pressed={night}>
+      aria-label={night ? 'Switch to light mode' : 'Switch to dark mode'} aria-pressed={night}>
       {night ? <Sun size={17} /> : <Moon size={17} />}
     </button>
+  );
+}
+
+function Header() {
+  return (
+    <header className="header page-width" id="home">
+      <a className="wordmark" href="#home" aria-label="Nithin, home">
+        <img width="32" height="32" src={asset('assets/mark.svg')} alt="" />nithin.
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#about">Experience</a>
+        <a href="#research">Research</a>
+      </nav>
+      <div className="header-actions">
+        <Appearance />
+        <a className="button solid" href="#contact">Let’s talk <ArrowUpRight size={17} /></a>
+      </div>
+    </header>
+  );
+}
+
+function Introduction() {
+  return (
+    <section className="welcome page-width" aria-labelledby="welcome-title">
+      <div className="status">
+        <span className="available">Open to work</span>
+        <span><MapPin size={16} /> Vijayawada, India</span>
+      </div>
+      <Portrait />
+      <div className="intro">
+        <h1 id="welcome-title">Nithin <br />Polavarapu<span>.</span></h1>
+        <p className="role">Machine Learning &amp; AI Developer</p>
+        <p className="pitch">I’ve completed <strong>two ML internships</strong> and built Python apps for customer analytics and medical imaging.</p>
+      </div>
+      <div className="hero-actions">
+        <a className="button solid" href="#work">View work <ArrowDown size={17} /></a>
+        <a className="button outline" href={resume} download>Resume <Download size={17} /></a>
+        <div className="profiles">
+          <a href={github} aria-label="GitHub profile" target="_blank" rel="noopener noreferrer">
+            <img className="brand" src={asset('assets/github.svg')} alt="" width="23" height="23" />
+          </a>
+          <a href={linkedin} aria-label="LinkedIn profile" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <path fillRule="evenodd" d="M2 0h20a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2Zm3.5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3.8 9v11.6h3.5V9Zm5.9 0v11.6h3.5V15c0-1.8.4-3.2 2.3-3.2 1.8 0 1.9 1.5 1.9 3.2v5.6H21v-6.4c0-3.2-.7-5.5-4.3-5.5-1.7 0-2.9.9-3.5 1.9V9Z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// Monochrome technology marks from Simple Icons.
+const stack = ['Python', 'PyTorch', 'TensorFlow', 'scikit-learn', 'FastAPI', 'MongoDB'];
+function Skills() {
+  return (
+    <ul className="stack page-width" aria-label="Core technologies">
+      {stack.map(name => (
+        <li key={name}>
+          <img className="brand" src={asset('assets/' + name.toLowerCase().replace('-', '') + '.svg')} width="29" height="29" alt="" />
+          {name}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Experience() {
+  return (
+    <section className="chapter page-width split" id="about" aria-labelledby="about-title">
+      <div>
+        <h2 id="about-title">Experience<span>.</span></h2>
+        <a className="inline-link" href={resume} download>Download resume <Download size={16} /></a>
+      </div>
+      <div className="history">
+        <ol>
+          <li>
+            <div><h3>CodTech IT Solutions</h3><time>Jan – Apr 2026</time></div>
+            <strong>Machine Learning Intern</strong>
+            <p>Built data pipelines and deployed predictive models for business analysts.</p>
+          </li>
+          <li>
+            <div><h3>Micro Information Technology Services</h3><time>May – Jun 2025</time></div>
+            <strong>Machine Learning Intern</strong>
+            <p>Explored operational data, engineered features and tested classifiers on held-out examples.</p>
+          </li>
+          <li>
+            <div><h3>Parul University</h3><time>2022 – 2026</time></div>
+            <strong>B.Tech in Computer Science Engineering (AI &amp; ML)</strong>
+          </li>
+        </ol>
+        <Personal />
+      </div>
+    </section>
   );
 }
 
@@ -67,31 +138,27 @@ function Contact() {
   async function copy() {
     try {
       await navigator.clipboard.writeText(email);
-      setStatus('Email address copied.');
+      setStatus('Email copied');
     } catch {
-      setStatus('Copy is unavailable. You can select the email address or use the email link.');
+      setStatus('Select the address to copy it manually.');
     }
   }
 
   return (
-    <section id="contact" className="contact page-width" aria-labelledby="contact-title">
-      <div className="contact-intro">
-        <span className="eyebrow">Get in touch</span>
-        <h2 id="contact-title">A good conversation<br />is a good start.</h2>
-        <p>A role, a collaboration, or a question about something here.<br className="desktop-break" /> I’d be glad to hear from you.</p>
-      </div>
-      <div className="contact-details">
+    <section id="contact" className="contact chapter page-width split" aria-labelledby="contact-title">
+      <h2 id="contact-title">Let’s talk<span>.</span></h2>
+      <div>
         <div className="contact-actions">
-          <a className="email" href={`mailto:${email}`}>{email}<ArrowUpRight size={19} /></a>
-          <button type="button" className="copy-button" onClick={copy} aria-label="Copy email address">
-            {status === 'Email address copied.' ? <Check size={17} /> : <Copy size={17} />}
+          <a href={'mailto:' + email}>{email}<ArrowUpRight size={21} /></a>
+          <button type="button" onClick={copy} aria-label="Copy email address">
+            {status === 'Email copied' ? <Check size={18} /> : <Copy size={18} />}
           </button>
         </div>
         <p className="copy-status" role="status">{status}</p>
         <div className="social-links">
-          <a href="https://github.com/nithin-git7" target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={14} /></a>
-          <a href="https://in.linkedin.com/in/nithin-polavarapu-2291832a2" target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={14} /></a>
-          <a href={asset('Nithin_Polavarapu_JobResume.pdf')} download>Resume <Download size={14} /></a>
+          <a href={github} target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={15} /></a>
+          <a href={linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={15} /></a>
+          <a href={resume} download>Resume <Download size={15} /></a>
         </div>
       </div>
     </section>
@@ -102,60 +169,19 @@ export function App() {
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <header className="header page-width">
-        <a className="wordmark" href="#home" aria-label="Nithin, home">nithin<span>.</span></a>
-        <nav aria-label="Main navigation">
-          <a href="#work">Work</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <Appearance />
-      </header>
+      <Header />
       <main id="main-content">
-        <section className="welcome page-width" id="home" aria-labelledby="welcome-title">
-          <div className="welcome-copy">
-            <p className="hello eyebrow">Hello, I’m</p>
-            <h1 id="welcome-title">Nithin<br />Polavarapu<span>.</span></h1>
-            <p className="welcome-role">Machine learning & AI application developer</p>
-            <p className="welcome-text">I like taking models beyond a notebook and into software people can use. My work brings together predictive models, language, and computer vision.</p>
-            <div className="hero-actions">
-              <a className="primary-link" href="#work">See selected work <ArrowDown size={16} /></a>
-              <a className="resume-link" href={asset('Nithin_Polavarapu_JobResume.pdf')} download>Download resume <Download size={15} /></a>
-            </div>
-          </div>
-          <Portrait />
-          <aside className="welcome-note">
-            <p>Open to entry-level roles in machine learning and AI application development.</p>
-            <a href="#contact">Let’s talk <ArrowUpRight size={15} /></a>
-          </aside>
-        </section>
+        <Introduction />
+        <Skills />
         <Work />
-        <section className="chapter about page-width" id="about" aria-labelledby="about-title">
-          <div className="section-heading"><span className="eyebrow">A little background</span><h2 id="about-title">The person behind the work.</h2></div>
-          <div className="about-grid">
-            <div className="about-copy">
-              <p className="about-lead">I’m interested in how a model becomes<br className="desktop-break" /> something useful in the real world.</p>
-              <p>I’m based in Vijayawada, India. I studied Computer Science with a focus on AI and ML at Parul University, where my projects gave me room to explore predictive models, language, and computer vision.</p>
-              <p>I enjoy working across model evaluation and application development. Selective memory for AI agents is a question I’m continuing to explore.</p>
-              <p className="languages">I speak English, Telugu, and beginner German.</p>
-              <details className="toolbox"><summary>Tools I work with <span aria-hidden="true">+</span></summary><p>Python, PyTorch, TensorFlow, scikit-learn, Next.js, FastAPI, Git, MongoDB, and MySQL concepts.</p></details>
-            </div>
-            <div className="background">
-              <h3 className="eyebrow">Experience & education</h3>
-              <ol>
-                <li><time>Jan – Apr 2026</time><h3>Machine Learning Intern</h3><p>CodTech IT Solutions</p></li>
-                <li><time>May – Jun 2025</time><h3>Machine Learning Intern</h3><p>Micro Information Technology Services</p></li>
-                <li><time>2022 – 2026</time><h3>B.Tech, Computer Science (AI & ML)</h3><p>Parul University · 7.76 CGPA</p></li>
-              </ol>
-              <details className="credentials"><summary>Courses & certificates <span aria-hidden="true">+</span></summary><p>Machine Learning Specialization<br /><span>Andrew Ng / Coursera, 2025</span></p><p>Google Prompting Essentials<br /><span>Coursera, 2025</span></p></details>
-            </div>
-          </div>
-        </section>
+        <Experience />
         <Research />
-        <Personal />
         <Contact />
       </main>
-      <footer className="page-width"><a className="wordmark" href="#home">nithin<span>.</span></a><p>Thanks for spending a little time here.</p><small>© 2026 Nithin Polavarapu</small></footer>
+      <footer className="page-width">
+        <small>© 2026 Nithin Polavarapu</small>
+        <a href="#home">Back to top <ArrowUp size={15} /></a>
+      </footer>
     </>
   );
 }

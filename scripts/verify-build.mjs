@@ -33,9 +33,15 @@ assert(/interactive concept,?\s*not a trained model/i.test(text), 'The memory il
 assert(text.includes('An academic prototype, not a clinical diagnostic tool.'), 'MediAI retains its academic-prototype qualification');
 const references = [...html.matchAll(/(?:src|href)="(\/Portfolio\/[^"#?]+)"/g)].map(match => match[1]);
 for (const reference of new Set(references)) {
-  const file = resolve('dist', reference.replace('/Portfolio/', ''));
+  const relative = reference.replace('/Portfolio/', '');
+  const file = resolve('dist', relative);
   assert((await stat(file)).size > 0, `Empty asset ${reference}`);
+  assert((await readFile(file)).equals(await readFile(relative)), `Pages and dist differ: ${relative}`);
 }
+const css = await readFile('dist/assets/app.css', 'utf8');
+assert(css.includes('/Portfolio/assets/outfit-latin.woff2'), 'Outfit resolves at the Pages base path');
+assert(html.includes('assets/outfit-latin.woff2'), 'Outfit preload is present');
+assert(!css.includes('gradient('), 'The portfolio uses solid colors');
 for (const file of ['profile.webp', 'Nithin_Polavarapu_JobResume.pdf', 'assets/clearpath-home.jpg', 'assets/clearpath-roadmap.jpg', 'assets/manrope-latin.woff2', 'assets/newsreader-latin.woff2', 'assets/dm-mono-400.woff2', 'assets/app.js', 'assets/app.css', 'index.html']) {
   const built = await readFile(resolve('dist', file));
   const published = await readFile(file);
