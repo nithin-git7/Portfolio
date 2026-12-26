@@ -1,4 +1,4 @@
-import { ArrowUpRight, Plus } from 'lucide-react';
+import { ArrowUpRight, GitMerge, Plus } from 'lucide-react';
 import './work.css';
 
 const projects = [
@@ -73,6 +73,30 @@ export function Work() {
         <div><h3>ClearPath Germany</h3><p>A planner for students applying to German universities.</p></div>
         <span className="inline-link">Visit site <ArrowUpRight size={18} /></span>
       </a>
+      <article id="sqlfluff" className="contribution" aria-labelledby="sqlfluff-title">
+        <div>
+          <span className="merge-date"><GitMerge size={17} aria-hidden="true" /> Merged <time dateTime="2026-12-25">Dec 25, 2026</time></span>
+          <h3 id="sqlfluff-title">SQLFluff</h3>
+          <small>Open source · Python</small>
+        </div>
+        <div>
+          <p>I added a setting that lets teams silence warnings for oversized SQL files
+            they intentionally skip. Real lint errors stay visible, and strict CI checks
+            still fail when a file is skipped.</p>
+          <p>Regression tests cover lint, fix, parse and render.</p>
+          <div className="contribution-links">
+            {[
+              ['Merged PR #9563', 'pull/9563'],
+              ['Code on main', 'commit/7781aa8bd42c27143c7e200afbcf654c2fd8ed6b'],
+              ['Reviewer approval', 'pull/9563#pullrequestreview-6504848233'],
+              ['Original issue', 'issues/6574'],
+            ].map(([label, path]) => (
+              <a key={path} className="inline-link" href={`https://github.com/sqlfluff/sqlfluff/${path}`}
+                target="_blank" rel="noopener noreferrer">{label} <ArrowUpRight size={16} aria-hidden="true" /></a>
+            ))}
+          </div>
+        </div>
+      </article>
     </section>
   );
 }
