@@ -12,7 +12,7 @@ for (const id of ids) {
   assert(!idSet.has(id), `Duplicate id ${id}`);
   idSet.add(id);
 }
-for (const id of ['main-content', 'work', 'research', 'about', 'contact']) {
+for (const id of ['main-content', 'work', 'sqlfluff', 'sourcebound', 'research', 'about', 'contact']) {
   assert(idSet.has(id), `Missing navigation target ${id}`);
 }
 for (const match of html.matchAll(/\saria-controls="([^"]+)"/g)) {
@@ -30,10 +30,21 @@ assert(/<button\b[^>]*aria-label="Copy email address"/.test(html), 'Accessible c
 const anchors = [...html.matchAll(/<a\s[^>]*>/g)].map(match => match[0]);
 assert(anchors.some(anchor => anchor.includes('href="/Portfolio/Nithin_Polavarapu_JobResume.pdf"') && /\sdownload(?:[\s=>])/.test(anchor)), 'Resume download is present');
 assert(/interactive concept,?\s*not a trained model/i.test(text), 'The memory illustration clearly states its concept status');
-assert(text.includes('An academic prototype, not a clinical diagnostic tool.'), 'MediAI retains its academic-prototype qualification');
+assert(text.includes('Academic prototype for educational use only.'), 'MediAI retains its academic-prototype qualification');
+for (const href of ['https://github.com/sqlfluff/sqlfluff/pull/9563', '/Portfolio/sourcebound/', '/Portfolio/sourcebound/#trace', 'https://github.com/nithin-git7/sourcebound-research-agent/blob/main/RELEASE_EVALUATION.md']) {
+  assert(html.includes(`href="${href}"`), `Missing evidence link: ${href}`);
+}
+for (const [, target] of html.matchAll(/href="#([^"]+)"/g)) {
+  assert(idSet.has(target), `Missing internal link target: ${target}`);
+}
+const report = JSON.parse(await readFile('dist/sourcebound/sample_report.json', 'utf8'));
+assert(text.includes(report.question), 'Preview shows the recorded question');
+for (const [entries, label] of [[report.sources, 'sources'], [report.key_findings, 'findings'], [report.verification.claim_checks, 'checks']]) {
+  assert(text.includes(`${entries.length} ${label}`), `Preview count matches recorded ${label}`);
+}
 const references = [...html.matchAll(/(?:src|href)="(\/Portfolio\/[^"#?]+)"/g)].map(match => match[1]);
 for (const reference of new Set(references)) {
-  const relative = reference.replace('/Portfolio/', '');
+  const relative = reference.replace('/Portfolio/', '').replace(/\/$/, '/index.html');
   const file = resolve('dist', relative);
   assert((await stat(file)).size > 0, `Empty asset ${reference}`);
   assert((await readFile(file)).equals(await readFile(relative)), `Pages and dist differ: ${relative}`);
@@ -42,7 +53,7 @@ const css = await readFile('dist/assets/app.css', 'utf8');
 assert(css.includes('/Portfolio/assets/outfit-latin.woff2'), 'Outfit resolves at the Pages base path');
 assert(html.includes('assets/outfit-latin.woff2'), 'Outfit preload is present');
 assert(!css.includes('gradient('), 'The portfolio uses solid colors');
-for (const file of ['profile.webp', 'Nithin_Polavarapu_JobResume.pdf', 'assets/clearpath-home.jpg', 'assets/clearpath-roadmap.jpg', 'assets/manrope-latin.woff2', 'assets/newsreader-latin.woff2', 'assets/dm-mono-400.woff2', 'assets/app.js', 'assets/app.css', 'index.html']) {
+for (const file of ['sourcebound/app.js', 'sourcebound/styles.css', 'sourcebound/sample_report.json', 'profile.webp', 'Nithin_Polavarapu_JobResume.pdf', 'assets/clearpath-home.jpg', 'assets/clearpath-roadmap.jpg', 'assets/manrope-latin.woff2', 'assets/newsreader-latin.woff2', 'assets/dm-mono-400.woff2', 'assets/app.js', 'assets/app.css', 'index.html']) {
   const built = await readFile(resolve('dist', file));
   const published = await readFile(file);
   assert(built.equals(published), `Pages and dist differ: ${file}`);

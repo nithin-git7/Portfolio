@@ -95,7 +95,8 @@ nav a { padding: 10px 0; }
 h1 { margin: 24px 0; font-size: min(8.1vw, 108px); letter-spacing: -.048em; font-weight: 670; line-height: .92; }
 .role { line-height: 1.2; color: var(--ink); font-size: clamp(23px, 2.16vw, 31px); font-weight: 530; letter-spacing: -.032em; }
 .pitch { max-width: min(96%, 45ch); margin-top: 13px; font-size: clamp(16px, 1.33vw, 18px); line-height: 1.52; text-wrap: pretty; }
-.pitch strong { font-weight: 600; color: var(--ink); }
+.pitch a { color: var(--accent); font-weight: 550; text-decoration: underline; text-underline-offset: 3px; }
+.pitch a:hover { color: var(--ink); }
 .hero-actions { align-self: start; gap: 12px; margin-top: 30px; }
 .profiles { margin-left: 9px; gap: 4px; }
 .profiles::before { content: ''; width: 1px; height: 24px; background: var(--line); margin-right: 10px; }

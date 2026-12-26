@@ -21,7 +21,7 @@
         <a href="#trace">Trace</a>
         <a href="#release">Release</a>
       </nav>
-      <div class="header-status"><span class="status-dot" aria-hidden="true"></span> live public sources</div>
+      <div class="header-status"><span class="status-dot" aria-hidden="true"></span> <a href="../#sourcebound">← Nithin’s portfolio</a></div>
     </header>
 
     <main>
@@ -30,9 +30,8 @@
           <p class="eyebrow">Case study <span>/</span> evidence lab</p>
           <h1>Research that<br><em>leaves a trail.</em></h1>
           <p class="hero-lede">
-            Sourcebound turns an open question into a reviewable evidence chain:
-            planned queries, independent providers, source passages, claims, and
-            a verification report that shows its working.
+            Follow a research question from the first search to the passages
+            behind each finding. Replay the sample or try your own search.
           </p>
           <div class="hero-actions">
             <a class="button button-primary" href="#trace">Open the trace <span aria-hidden="true">↘</span></a>
@@ -55,7 +54,7 @@
           </ol>
           <div class="figure-callout">
             <span class="callout-line" aria-hidden="true"></span>
-            <p>Every conclusion<br><strong>has a source.</strong></p>
+            <p>Follow a finding<br><strong>to its source.</strong></p>
           </div>
           <div class="figure-footline">
             <span>tool-first / structured output</span>
@@ -72,25 +71,24 @@
       <section class="method-section shell" id="method">
         <div class="section-label">Why it exists</div>
         <div class="method-grid">
-          <h2>Answers are cheap.<br><em>Evidence is the product.</em></h2>
+          <h2>Where did that<br><em>answer come from?</em></h2>
           <div class="method-copy">
             <p>
-              Most research demos stop at a fluent paragraph. Sourcebound stops
-              at the paragraph only after it can show which sources arrived,
-              what each source said, and where confidence should stay modest.
+              A citation can point to a real document without supporting the claim.
+              Sourcebound lets you read each passage alongside the finding that cites it.
             </p>
             <div class="principle-grid">
               <article class="principle">
                 <h3>Plan before prose</h3>
-                <p>Question decomposition, query caps, freshness signals, and an explicit stop decision bound retrieval.</p>
+                <p>The Python agent breaks down the question and limits the number of searches.</p>
               </article>
               <article class="principle">
-                <h3>Keep source ownership</h3>
-                <p>The application owns URLs, IDs, snippets, offsets, and provider health. The model owns synthesis.</p>
+                <h3>Track each source</h3>
+                <p>The app records the links and text it retrieves so the model can cite only known sources.</p>
               </article>
               <article class="principle">
                 <h3>Verify the claims</h3>
-                <p>A deterministic lexical pass exposes matched passages, unresolved citations, and support gaps.</p>
+                <p>The agent checks for matching words and flags citations that need a closer look.</p>
               </article>
             </div>
           </div>
@@ -114,7 +112,7 @@
         <form class="research-console shell" id="research-form">
           <div class="console-copy">
             <label for="research-question">Research question</label>
-            <p>Runs a real, keyless search across two public providers. No generated claims are added in this browser mode.</p>
+            <p>Search results depend on provider availability. The recorded sample includes illustrative sources.</p>
           </div>
           <div class="console-input-row">
             <input id="research-question" name="question" type="text" minlength="8" maxlength="240" required value="What are the trade-offs of retrieval-augmented generation?">
@@ -176,7 +174,7 @@
             <div class="trace-controls">
               <button class="control-button" id="trace-prev" type="button" disabled><span aria-hidden="true">←</span> Previous</button>
               <button class="control-button control-next" id="trace-next" type="button" disabled>Next stage <span aria-hidden="true">→</span></button>
-              <button class="control-button control-retry is-hidden" id="trace-retry" type="button">Retry fixture</button>
+              <button class="control-button control-retry is-hidden" id="trace-retry" type="button">Reload sample</button>
             </div>
           </div>
         </div>
@@ -186,29 +184,29 @@
         <div class="release-top">
           <div>
             <p class="eyebrow">Release notes</p>
-            <h2>Small surface.<br><em>Serious contracts.</em></h2>
+            <h2>How I tested<br><em>Sourcebound.</em></h2>
           </div>
           <p>
-            The portfolio layer is deliberately thin: a static viewer for GitHub
-            Pages, an optional FastAPI adapter for a real endpoint, CI that tests
-            and builds the package, and a truthful Docker image for the web slice.
+            The browser demo retrieves public sources and replays a recorded example.
+            Generating a new research report requires the Python API.
+            I used recorded inputs to test citation checks consistently across runs.
           </p>
         </div>
         <div class="release-grid">
           <div class="release-stat"><strong>2</strong><span>live public providers</span></div>
-          <div class="release-stat"><strong>25+</strong><span>benchmark cases</span></div>
-          <div class="release-stat"><strong>5</strong><span>semantic verdicts</span></div>
+          <div class="release-stat"><strong>25</strong><span>recorded test cases</span></div>
+          <div class="release-stat"><strong>5</strong><span>test domains</span></div>
           <div class="release-stat"><strong>6</strong><span>inspectable trace stages</span></div>
         </div>
         <div class="release-footer">
-          <p><span class="status-dot" aria-hidden="true"></span> Ready for review / live retrieval plus reproducible fixture</p>
+          <p><span class="status-dot" aria-hidden="true"></span> <a href="https://github.com/nithin-git7/sourcebound-research-agent/blob/main/RELEASE_EVALUATION.md">Read the evaluation ↗</a></p>
           <a class="button button-primary" href="#top">Back to top <span aria-hidden="true">↗</span></a>
         </div>
       </section>
     </main>
 
     <footer class="site-footer shell">
-      <span>sourcebound / evidence lab</span>
+      <a href="../#sourcebound">← Back to Nithin’s portfolio</a>
       <span>tool calling · provenance · evaluation</span>
       <span>© 2026</span>
     </footer>

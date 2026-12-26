@@ -9,7 +9,7 @@ const asset = (path: string) => import.meta.env.BASE_URL + path;
 const resume = asset('Nithin_Polavarapu_JobResume.pdf');
 const email = 'nithinpolavarapu@gmail.com';
 const github = 'https://github.com/nithin-git7';
-const linkedin = 'https://in.linkedin.com/in/nithin-polavarapu-2291832a2';
+const linkedin = 'https://www.linkedin.com/in/nithin-polavarapu-2291832a2/';
 
 function Appearance() {
   const [night, setNight] = useState(false);
@@ -67,8 +67,8 @@ function Introduction() {
       <Portrait />
       <div className="intro">
         <h1 id="welcome-title">Nithin <br />Polavarapu<span>.</span></h1>
-        <p className="role">Machine Learning &amp; AI Developer</p>
-        <p className="pitch">I’ve completed <strong>two ML internships</strong> and built Python apps for customer analytics and medical imaging.</p>
+        <p className="role">Python &amp; Machine Learning Developer</p>
+        <p className="pitch">I build tools that <a href="#sourcebound">check research citations</a> and predict customer churn. I’ve completed two ML internships and contributed to <a href="#sqlfluff">SQLFluff</a>.</p>
       </div>
       <div className="hero-actions">
         <a className="button solid" href="#work">View work <ArrowDown size={17} /></a>
@@ -115,7 +115,7 @@ function Experience() {
           <li>
             <div><h3>CodTech IT Solutions</h3><time>Jan – Apr 2026</time></div>
             <strong>Machine Learning Intern</strong>
-            <p>Built data pipelines and deployed predictive models for business analysts.</p>
+            <p>Built Python pipelines for structured and semi-structured data and automated reporting by connecting model predictions to dashboards.</p>
           </li>
           <li>
             <div><h3>Micro Information Technology Services</h3><time>May – Jun 2025</time></div>
@@ -123,8 +123,9 @@ function Experience() {
             <p>Explored operational data, engineered features and tested classifiers on held-out examples.</p>
           </li>
           <li>
-            <div><h3>Parul University</h3><time>2022 – 2026</time></div>
+            <div><h3>Parul University</h3><time>May 2026</time></div>
             <strong>B.Tech in Computer Science Engineering (AI &amp; ML)</strong>
+            <p>Gujarat, India · CGPA 7.76</p>
           </li>
         </ol>
         <Personal />

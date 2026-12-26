@@ -85,7 +85,7 @@
 
     var action = kind === "loading"
       ? ""
-      : "<button class='state-action' type='button' data-action='retry'>Retry fixture</button>";
+      : "<button class='state-action' type='button' data-action='retry'>Reload sample</button>";
     stage.innerHTML =
       "<div class='viewer-state viewer-" + escapeHTML(kind) + "'>" +
         "<span class='state-icon' aria-hidden='true'>" + escapeHTML(icon || "!") + "</span>" +
@@ -126,7 +126,8 @@
           throw new Error("The report is missing its question or source records.");
         }
         state.report = report;
-        state.report.demo_mode = "sample fixture";
+        state.report.demo_mode = "recorded example";
+        byId("research-status").textContent = "Showing the recorded example. Search to see live excerpts.";
         renderReport();
       })
       .catch(function (error) {
@@ -207,8 +208,8 @@
     var findings = arrayOrEmpty(report.key_findings);
     return (
       "<div class='stage-kicker'>01 / QUESTION</div>" +
-      "<h3 class='stage-title'>Start with a question, not a prompt-shaped answer.</h3>" +
-      "<p class='stage-lede'>The agent preserves the original question as the anchor for every later trace decision.</p>" +
+      "<h3 class='stage-title'>What did you ask?</h3>" +
+      "<p class='stage-lede'>Compare the original question with the results below.</p>" +
       "<div class='question-card'><p>" + escapeHTML(report.question) + "</p></div>" +
       "<div class='stage-grid'>" +
         metric("source records", sources.length) +
@@ -233,8 +234,8 @@
       : "<li class='query-item'><span>n/a</span><code>No planned queries were recorded.</code></li>";
     return (
       "<div class='stage-kicker'>02 / PLANNED QUERIES</div>" +
-      "<h3 class='stage-title'>Decompose the question before retrieval fans out.</h3>" +
-      "<p class='stage-lede'>Each query is bounded, purpose-built, and visible. The executor stops when coverage is good enough for the trace.</p>" +
+      "<h3 class='stage-title'>Which queries ran?</h3>" +
+      "<p class='stage-lede'>Review the search terms and the reason the search stopped.</p>" +
       "<ol class='query-list'>" + queryMarkup + "</ol>" +
       "<div class='stop-banner'>" +
         "<span class='data-label'>Stop decision</span>" +
@@ -263,8 +264,8 @@
       : "<li class='provider-card'><div><strong>No provider status</strong><small>The report did not include provider health.</small></div></li>";
     return (
       "<div class='stage-kicker'>03 / PROVIDERS</div>" +
-      "<h3 class='stage-title'>Independent sources make agreement inspectable.</h3>" +
-      "<p class='stage-lede'>Provider health stays in the application-owned envelope, so a fluent report cannot hide a failed source.</p>" +
+      "<h3 class='stage-title'>Which providers responded?</h3>" +
+      "<p class='stage-lede'>Check for missing results or failed requests before drawing conclusions.</p>" +
       "<ul class='provider-list'>" + providerMarkup + "</ul>" +
       "<div class='stage-grid'>" +
         metric("providers seen", providers.length) +
@@ -279,6 +280,9 @@
     var evidenceMarkup = sources.length
       ? sources.map(function (source) {
           var selected = state.selectedEvidenceId === source.id;
+          var sourceLink = (source.url || "").startsWith("https://example.com/")
+            ? "<span>Illustrative source</span>"
+            : "<a class='source-link' href='" + escapeHTML(safeSourceURL(source.url)) + "' target='_blank' rel='noreferrer'>Open source ↗</a>";
           var evidence = source.evidence_text || source.snippet || "No source-specific passage recorded.";
           var span = typeof source.start_index === "number" && typeof source.end_index === "number"
             ? "span " + source.start_index + " → " + source.end_index
@@ -290,7 +294,7 @@
               "<h4>" + escapeHTML(source.title || "Untitled source") + "</h4>" +
               "<p>" + escapeHTML(evidence) + "</p>" +
               "<footer><span>" + escapeHTML(span) + "</span>" +
-                "<a class='source-link' href='" + escapeHTML(safeSourceURL(source.url)) + "' target='_blank' rel='noreferrer'>Open source ↗</a></footer>" +
+                sourceLink + "</footer>" +
             "</article>"
           );
         }).join("")
@@ -298,7 +302,7 @@
     return (
       "<div class='stage-kicker'>04 / EVIDENCE PASSAGES</div>" +
       "<h3 class='stage-title'>Read the passage before trusting the claim.</h3>" +
-      "<p class='stage-lede'>The viewer keeps a source-specific excerpt, provider identity, URL, and hosted-response offsets together.</p>" +
+      "<p class='stage-lede'>Compare passages and open the original links where available.</p>" +
       "<div class='evidence-list'>" + evidenceMarkup + "</div>"
     );
   }
@@ -313,10 +317,8 @@
           }).join("");
           return (
             "<article class='claim-card'>" +
-              "<div class='claim-meta'><span>" + escapeHTML(finding.finding_id || "claim") + "</span><span>·</span><span>" +
-                escapeHTML(finding.importance || "unrated") + "</span><span>·</span><span>" +
-                percentage(finding.confidence) + " confidence</span></div>" +
-              "<h4>Claim under review</h4>" +
+              "<div class='claim-meta'><span>" + escapeHTML(finding.finding_id || "claim") + "</span></div>" +
+              (report.verification?.method === "direct_excerpt" ? "<h4>Source excerpt</h4>" : "<h4>Sample finding</h4>") +
               "<p>" + escapeHTML(finding.statement || "No claim statement recorded.") + "</p>" +
               "<div class='citation-row'>" + citationMarkup + "</div>" +
             "</article>"
@@ -325,14 +327,29 @@
       : "<div class='viewer-state viewer-empty'><span class='state-icon' aria-hidden='true'>∅</span><p><strong>No claims were synthesized.</strong><br>The report contains no findings to inspect.</p></div>";
     return (
       "<div class='stage-kicker'>05 / CLAIMS</div>" +
-      "<h3 class='stage-title'>A conclusion is a claim with a citation set.</h3>" +
-      "<p class='stage-lede'>Citation IDs remain clickable, so the reviewer can jump back from synthesis to the evidence passage that gave it shape.</p>" +
+      "<h3 class='stage-title'>Follow each citation.</h3>" +
+      "<p class='stage-lede'>Select a citation to read the passage behind it.</p>" +
       "<div class='claim-list'>" + claimMarkup + "</div>"
     );
   }
 
   function renderVerification(report) {
     var verification = report.semantic_verification || report.verification || {};
+    if (verification.method === "direct_excerpt") {
+      var excerpts = arrayOrEmpty(report.key_findings);
+      var linked = excerpts.filter(function (finding) {
+        var source = sourceById(report, finding.citation_ids[0]);
+        return source && source.evidence_text === finding.statement;
+      });
+      return "<div class='stage-kicker'>06 / SOURCE CHECK</div>" +
+        "<h3 class='stage-title'>" + linked.length + " of " + excerpts.length + " excerpts match their source text.</h3>" +
+        "<p class='stage-lede'>This checks the text against the retrieved records. Read the original sources to judge accuracy and context.</p>" +
+        "<div class='verification-list'>" + linked.map(function (finding) {
+          var id = finding.citation_ids[0];
+          return "<article class='verification-card'><h4>" + escapeHTML(sourceById(report, id).title) +
+            "</h4><button type='button' class='citation-link' data-evidence-id='" + escapeHTML(id) + "'>Read passage ↗</button></article>";
+        }).join("") + "</div>";
+    }
     var checks = arrayOrEmpty(verification.claim_checks);
     var audit = report.audit || {};
     var checkMarkup = checks.length
@@ -353,7 +370,7 @@
     return (
       "<div class='stage-kicker'>06 / VERIFICATION</div>" +
       "<h3 class='stage-title'>Make uncertainty visible at the end of the trail.</h3>" +
-      "<p class='stage-lede'>The default verifier exposes lexical support and review warnings. Optional evidence-only semantic verification adds calibrated verdicts when model access is configured.</p>" +
+      "<p class='stage-lede'>These sample scores measure text overlap. They cannot establish whether a claim is true.</p>" +
       "<div class='audit-strip'>" +
         metric("grounding", percentage(audit.grounding_score)) +
         metric("citation coverage", percentage(audit.citation_coverage)) +
@@ -469,23 +486,11 @@
       return { provider_id: result.provider, ok: false, result_count: 0, error: result.reason && result.reason.message ? result.reason.message : "Request failed" };
     });
     if (!sources.length) throw new Error("Neither public provider returned a source record.");
-    var findings = sources.slice(0, 4).map(function (source, index) {
+    var findings = sources.filter(function (source) { return source.evidence_text; }).slice(0, 4).map(function (source, index) {
       return {
         finding_id: "excerpt-" + String(index + 1),
         statement: source.snippet,
-        importance: index < 2 ? "high" : "medium",
-        confidence: source.provider === "openalex" ? 0.82 : 0.72,
         citation_ids: [source.id]
-      };
-    });
-    var checks = findings.map(function (finding) {
-      return {
-        claim_id: finding.finding_id,
-        statement: finding.statement,
-        citation_ids: finding.citation_ids,
-        verdict: "supported",
-        coverage: 1,
-        matched_evidence: [{ evidence_text: finding.statement }]
       };
     });
     var providerCount = statuses.filter(function (item) { return item.ok; }).length;
@@ -494,17 +499,9 @@
       question: question,
       executive_summary: "This browser run retrieved " + sources.length + " source records from " + providerCount + " public providers. Findings below are direct source excerpts, not model synthesis.",
       key_findings: findings,
-      comparison: [{
-        dimension: "Provider perspective",
-        consensus: "The records offer encyclopedia and academic perspectives for direct review.",
-        disagreements: ["Browser mode does not infer agreement or disagreement between source claims."],
-        source_views: sources.slice(0, 4).map(function (source) { return { source_id: source.id, position: source.snippet }; })
-      }],
-      limitations: ["Public browser mode retrieves source records without model synthesis.", "Search ranking is controlled by each provider."],
       sources: sources,
       provider_status: statuses,
-      audit: { citation_coverage: 1, grounding_score: 1, source_diversity: Math.min(1, providerCount / 2), comparison_quality: 0, score: 0.8, cited_finding_count: findings.length, finding_count: findings.length, provider_count: providerCount, unresolved_citations: [], warnings: ["Direct excerpts are not a semantic comparison."] },
-      verification: { claim_checks: checks, supported_claim_count: checks.length, partial_claim_count: 0, unsupported_claim_count: 0, contradicted_claim_count: 0, claim_coverage: 1, average_coverage: 1, method: "direct_excerpt" },
+      verification: { method: "direct_excerpt" },
       semantic_verification: null,
       model: "none / public browser retrieval",
       tool_calls: [{ name: "search_sources", query: question, source_count: sources.length, providers: statuses.filter(function (item) { return item.ok; }).map(function (item) { return item.provider_id; }), planned_queries: [question], covered_intents: ["public source discovery"], missing_intents: [], retrieval_coverage: providerCount / 2, stop_reason: providerCount === 2 ? "public_sources_retrieved" : "partial_provider_result" }],
@@ -534,10 +531,12 @@
       state.step = 0;
       state.selectedEvidenceId = null;
       renderReport();
-      status.textContent = "Live run complete. " + state.report.sources.length + " source records are ready to inspect.";
+      var failed = state.report.provider_status.filter(function (provider) { return !provider.ok; });
+      status.textContent = state.report.sources.length + " live records retrieved." +
+        (failed.length ? " Unavailable provider: " + failed[0].provider_id + ". See Providers for details." : "");
     }).catch(function (error) {
       setViewerState("error", "Public search could not complete.", error.message || "The providers did not return usable records.", "!");
-      status.textContent = "Search failed. The deterministic fixture is still available below.";
+      status.textContent = "Search failed. Reload the recorded sample below.";
     }).finally(function () {
       submit.disabled = false;
       submit.innerHTML = "Run public search <span aria-hidden='true'>↘</span>";

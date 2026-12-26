@@ -9,6 +9,7 @@ if (!template.includes(token)) throw new Error('Production template is missing t
 await writeFile(resolve(root, 'dist/index.html'), template.replace(token, `<div id="root">${render()}</div>`));
 // Both publishing targets include the same assets and readable static HTML.
 await cp(resolve(root, 'public'), root, { recursive: true });
+await cp(resolve(root, 'sourcebound'), resolve(root, 'dist/sourcebound'), { recursive: true });
 await mkdir(resolve(root, 'assets'), { recursive: true });
 await cp(resolve(root, 'dist/assets'), resolve(root, 'assets'), { recursive: true });
 await copyFile(resolve(root, 'dist/index.html'), resolve(root, 'index.html'));

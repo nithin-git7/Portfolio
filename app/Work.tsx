@@ -1,6 +1,7 @@
-import { ArrowUpRight, GitMerge, Plus } from 'lucide-react';
+import { ArrowUpRight, GitMerge, Plus, Library, FileText, ListChecks } from 'lucide-react';
 import './work.css';
 
+const sourceRepo = 'https://github.com/nithin-git7/sourcebound-research-agent';
 const projects = [
   {
     name: 'Business Analytics Suite',
@@ -18,14 +19,14 @@ const projects = [
     name: 'MediAI',
     illustration: 'medical',
     repository: 'https://github.com/nithin-git7/Transforming-disease-analysis-using-ML',
-    summary: 'A screening app that brings patient records and image classification together across four diseases.',
+    summary: 'A Streamlit app that combines tabular data and image classification across four conditions.',
     tools: ['TensorFlow', 'Keras', 'scikit-learn', 'MongoDB'],
     workflows: [
-      ['Patient records', 'Applied Random Forest and logistic regression to diabetes and kidney disease datasets.'],
-      ['Medical imaging', 'Trained convolutional networks on chest X-rays, ultrasound and histopathology images.'],
+      ['Patient records', 'Used medians from the 320 training records to fill gaps in kidney data, keeping 80 records for testing.'],
+      ['Medical imaging', 'Used convolutional networks to classify chest X-rays and breast images.'],
       ['Reporting', 'Connected the models to a Streamlit app with sign-in, database storage and PDF reports.'],
     ],
-    note: 'An academic prototype, not a clinical diagnostic tool.',
+    note: 'Academic prototype for educational use only.',
   },
 ];
 
@@ -38,6 +39,59 @@ export function Work() {
           GitHub <ArrowUpRight size={17} />
         </a>
       </div>
+      <article id="sqlfluff" className="contribution" aria-labelledby="sqlfluff-title">
+        <div>
+          <span className="merge-date"><GitMerge size={17} aria-hidden="true" /> Merged <time dateTime="2026-12-25">Dec 25, 2026</time></span>
+          <h3 id="sqlfluff-title">SQLFluff</h3>
+          <small>Open source · Python</small>
+        </div>
+        <div>
+          <p>By default, SQLFluff warns about every oversized file it skips.
+            I added <code>large_file_skip_warn</code> so teams can silence these warnings
+            without hiding lint errors or changing exit codes.</p>
+          <details>
+            <summary>How I tested the change <Plus size={17} aria-hidden="true" /></summary>
+            <p>I put invalid Jinja in an oversized test file. If SQLFluff tries to render it,
+              the test fails. I checked this across lint, fix, parse and render.</p>
+            <p>With warnings off, skipping a 10,010-byte file under a 10,000-byte limit returned
+              exit code 0. Turning on <code>large_file_skip_fail</code> changed it to 1.</p>
+          </details>
+          <div className="contribution-links">
+            {[
+              ['Merged PR #9563', 'pull/9563'],
+              ['Code on main', 'commit/7781aa8bd42c27143c7e200afbcf654c2fd8ed6b'],
+              ['Reviewer approval', 'pull/9563#pullrequestreview-6504848233'],
+              ['Original issue', 'issues/6574'],
+            ].map(([label, path]) => (
+              <a key={path} className="inline-link" href={`https://github.com/sqlfluff/sqlfluff/${path}`}
+                target="_blank" rel="noopener noreferrer">{label} <ArrowUpRight size={16} aria-hidden="true" /></a>
+            ))}
+          </div>
+        </div>
+      </article>
+      <article id="sourcebound" className="sourcebound" aria-labelledby="sourcebound-title">
+        <div>
+          <small>Python · FastAPI</small>
+          <h3 id="sourcebound-title">Sourcebound</h3>
+          <p>Can you trace an AI answer back to its sources? I built a research agent that
+            searches multiple providers and rejects citations to sources it never found.</p>
+          <p>I tested it on 25 recorded cases across five domains.</p>
+          <div className="contribution-links">
+            <a className="inline-link" href={import.meta.env.BASE_URL + 'sourcebound/'}>Try the demo <ArrowUpRight size={16} aria-hidden="true" /></a>
+            <a className="inline-link" href={sourceRepo}>Code <ArrowUpRight size={16} aria-hidden="true" /></a>
+            <a className="inline-link" href={sourceRepo + '/blob/main/RELEASE_EVALUATION.md'}>Evaluation <ArrowUpRight size={16} aria-hidden="true" /></a>
+          </div>
+        </div>
+        <a className="trace-preview" href={import.meta.env.BASE_URL + 'sourcebound/#trace'}>
+          <span className="trace-heading">Sample run <span>Replay <ArrowUpRight size={16} aria-hidden="true" /></span></span>
+          <strong>What are the trade-offs of retrieval-augmented generation?</strong>
+          <span className="trace-flow">
+            <span><Library size={20} aria-hidden="true" />4 sources</span>
+            <span><FileText size={20} aria-hidden="true" />2 findings</span>
+            <span><ListChecks size={20} aria-hidden="true" />3 checks</span>
+          </span>
+        </a>
+      </article>
       <div className="work-projects">
         {projects.map(project => (
           <article key={project.name}>
@@ -73,30 +127,6 @@ export function Work() {
         <div><h3>ClearPath Germany</h3><p>A planner for students applying to German universities.</p></div>
         <span className="inline-link">Visit site <ArrowUpRight size={18} /></span>
       </a>
-      <article id="sqlfluff" className="contribution" aria-labelledby="sqlfluff-title">
-        <div>
-          <span className="merge-date"><GitMerge size={17} aria-hidden="true" /> Merged <time dateTime="2026-12-25">Dec 25, 2026</time></span>
-          <h3 id="sqlfluff-title">SQLFluff</h3>
-          <small>Open source · Python</small>
-        </div>
-        <div>
-          <p>I added a setting that lets teams silence warnings for oversized SQL files
-            they intentionally skip. Real lint errors stay visible, and strict CI checks
-            still fail when a file is skipped.</p>
-          <p>Regression tests cover lint, fix, parse and render.</p>
-          <div className="contribution-links">
-            {[
-              ['Merged PR #9563', 'pull/9563'],
-              ['Code on main', 'commit/7781aa8bd42c27143c7e200afbcf654c2fd8ed6b'],
-              ['Reviewer approval', 'pull/9563#pullrequestreview-6504848233'],
-              ['Original issue', 'issues/6574'],
-            ].map(([label, path]) => (
-              <a key={path} className="inline-link" href={`https://github.com/sqlfluff/sqlfluff/${path}`}
-                target="_blank" rel="noopener noreferrer">{label} <ArrowUpRight size={16} aria-hidden="true" /></a>
-            ))}
-          </div>
-        </div>
-      </article>
     </section>
   );
 }

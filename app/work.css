@@ -45,8 +45,7 @@
   display: grid;
   grid-template-columns: 24% 1fr;
   gap: clamp(16px, 3vw, 45px);
-  margin-top: 38px;
-  padding-top: 32px;
+  padding-block: 28px;
   border-top: 1px solid var(--line);
 }
 .merge-date { display: flex; align-items: center; gap: 5px; color: var(--accent); font-size: 14px; font-weight: 550; }
@@ -58,4 +57,52 @@
 @media (max-width: 740px) {
   .contribution { grid-template-columns: 1fr; }
   .contribution p { font-size: 16px; }
+}
+
+.contribution code { font-size: .9em; overflow-wrap: anywhere; }
+.contribution details { margin-top: 6px; }
+.contribution details p { font-size: 16px; margin-bottom: 12px; }
+.contribution summary { justify-content: start; gap: 8px; min-height: 40px; }
+.contribution .contribution-links { margin-top: 0; }
+.sourcebound {
+  display: grid;
+  grid-template-columns: 1fr 44%;
+  gap: clamp(24px, 4vw, 62px);
+  margin-bottom: 38px;
+  padding: clamp(22px, 3vw, 40px);
+  border-radius: 20px;
+  background: var(--tint);
+  align-items: center;
+}
+.sourcebound small { font-weight: 540; color: var(--accent); font-size: 15px; }
+.sourcebound h3 { margin: 9px 0 14px; font-size: clamp(30px, 3vw, 42px); }
+.sourcebound p { font-size: 17px; }
+.sourcebound p + p { margin-top: 8px; }
+.trace-preview {
+  display: grid;
+  padding: clamp(22px, 2.6vw, 38px);
+  gap: 24px;
+  color: #fbfcf2;
+  background: #173d38;
+  border-radius: 15px;
+}
+.trace-preview:hover { color: #fff; background: #205149; }
+.trace-heading { display: flex; justify-content: space-between; color: #c5ecda; align-items: center; font-size: 14px; }
+.trace-heading span { display: flex; align-items: center; gap: 5px; }
+.trace-preview strong { font-size: clamp(24px, 2.15vw, 33px); font-weight: 480; letter-spacing: -.03em; line-height: 1.18; text-wrap: balance; }
+.trace-flow { display: flex; justify-content: space-between; position: relative; gap: 6px; }
+.trace-flow::before { content: ''; position: absolute; top: 19px; left: 10%; right: 10%; border-top: 1px dashed #86b5a7; }
+.trace-flow span { display: grid; justify-items: center; gap: 8px; font-size: 14px; }
+.trace-flow svg { position: relative; background: #d4efe3; color: #153f32; padding: 9px; border-radius: 50%; box-sizing: content-box; }
+@media (max-width: 820px) {
+  .sourcebound { grid-template-columns: 1fr; gap: 14px; }
+  .sourcebound p { font-size: 16px; }
+  .trace-preview strong { max-width: 32ch; }
+}
+@media (max-width: 420px) {
+  .sourcebound { padding: 18px; }
+  .trace-preview { padding: 16px; gap: 18px; }
+  .trace-flow span { font-size: 12px; }
+  .trace-preview strong { font-size: 21px; }
+  .contribution-links { gap: 0 15px; font-size: 14px; }
 }
